@@ -194,6 +194,49 @@
         requestAnimationFrame(loop);
     }
 
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    function copyPageAsDataUrl() {
+        var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+        var dataUrl = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+
+        function onSuccess() { showToast('Page copied to clipboard'); }
+        function onFailure() { showToast('Copy failed'); }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(dataUrl).then(onSuccess, onFailure);
+        } else {
+            try {
+                var ta = document.createElement('textarea');
+                ta.value = dataUrl;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                onSuccess();
+            } catch (e) {
+                onFailure();
+            }
+        }
+    }
+
+    window.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        copyPageAsDataUrl();
+    });
+
     window.addEventListener('resize', function () { resize(true); });
 
     setTimeout(function () { resize(true); }, 0);

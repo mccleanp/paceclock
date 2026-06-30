@@ -68,3 +68,26 @@ body {
 #council-logo {
   right: 2%;
 }
+
+/* Copy-to-clipboard toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2vh 4vh;
+  background: rgba(10, 22, 40, 0.92);
+  border: 1px solid #1E88E5;
+  border-radius: 1vh;
+  color: #c0c8d0;
+  font-family: monospace;
+  font-size: 3vh;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#toast.show {
+  opacity: 1;
+}

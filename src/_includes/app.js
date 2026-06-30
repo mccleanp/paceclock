@@ -154,10 +154,10 @@
 
         drawHand(ctx, m.cx, m.cy, base, handLen, '#E53935');
         drawHand(ctx, m.cx, m.cy, base + Math.PI / 2, handLen, '#43A047');
-        drawHand(ctx, m.cx, m.cy, base + Math.PI, handLen, '#1E88E5');
+        drawHand(ctx, m.cx, m.cy, base + Math.PI, handLen, '#000000');
         drawHand(ctx, m.cx, m.cy, base + 3 * Math.PI / 2, handLen, '#FFD600');
 
-        ctx.fillStyle = '#111';
+        ctx.fillStyle = '#1E88E5';
         ctx.beginPath();
         ctx.arc(m.cx, m.cy, m.r * 0.08, 0, Math.PI * 2);
         ctx.fill();

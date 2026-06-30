@@ -208,7 +208,8 @@
 
     function copyPageAsDataUrl() {
         var html = '<!doctype html>\n' + document.documentElement.outerHTML;
-        var dataUrl = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+        var base64 = btoa(unescape(encodeURIComponent(html)));
+        var dataUrl = 'data:text/html;charset=utf-8;base64,' + base64;
 
         function onSuccess() { showToast('Page copied to clipboard'); }
         function onFailure() { showToast('Copy failed'); }

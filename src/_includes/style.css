@@ -101,3 +101,24 @@ body {
 #toast.show {
   opacity: 1;
 }
+/* Capability check dots (see CLAUDE.md for the order) */
+#probe-dots {
+  position: absolute;
+  left: 1%;
+  bottom: 0.6vh;
+  z-index: 10;
+  line-height: 0;
+  opacity: 0.8;
+}
+
+#probe-dots span {
+  display: inline-block;
+  width: 0.8vh;
+  height: 0.8vh;
+  margin-right: 0.4vh;
+  border-radius: 50%;
+}
+
+#probe-dots .ok { background: #43A047; }
+#probe-dots .bad { background: #E53935; }
+#probe-dots .wait { background: #FFD600; }

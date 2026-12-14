@@ -53,5 +53,40 @@ A pace clock for the swimming pool at **Dungannon Leisure Centre** (run by
 ## Scope
 
 - Now: free-running display only. No interaction.
-- Maybe later: coach controls (stopwatch, countdown, interval sets). These would
-  need an input method that works with the NovaStar setup.
+- Maybe later: coach controls (stopwatch, countdown, interval sets).
+
+## Coach controls (in design)
+
+- Nobody can touch the screen, and the operator's scheduled URL cannot change.
+- Chosen approach: a **phone remote via a relay**. A coach page on a phone writes
+  state to a small hosted store; the clock page polls it (XHR every 1–2s).
+- Poolside mobile data is reliable, so phones can reach the relay.
+- Send **absolute times** (e.g. `startAt`), not "start now" commands. Both clocks
+  are NTP-synced, so the screen starts on time whatever the polling delay, and it
+  recovers correctly after a reload.
+- First step: find out what the NovaStar widget supports. Changing the screen's
+  URL is hard, so the checks run **on the main clock page**. Their results show
+  as 10 tiny dots in the bottom-left corner (green pass, red fail, yellow
+  pending), starting 5s after load. Read them from a photo of the screen.
+  Results from the real screen are still pending.
+
+### Capability dots (left to right)
+
+| # | Check | Green means |
+|---|-------|-------------|
+| 1 | ES6 syntax | `let`, arrow functions and template literals work |
+| 2 | Promise + fetch | both exist |
+| 3 | EventSource | exists (server-sent events possible) |
+| 4 | localStorage | can write and read |
+| 5 | XHR same-origin | request to the page's own URL works |
+| 6 | Clock vs server | device clock within ±2s of the server's `Date` header |
+| 7 | XHR cross-origin A | request to `httpbin.org` works (CORS) |
+| 8 | XHR cross-origin B | request to `api.github.com` works (CORS) |
+| 9 | WebSocket | connects to `wss://echo.websocket.org` |
+| 10 | Polling | 30 requests 2s apart (about 1 minute) all succeed; yellow while running |
+
+- The checks live in `src/_includes/probe.js` (order: `PROBE_CHECKS`). Every
+  check is wrapped so it can never break the clock.
+- `src/probe.njk` (`/paceclock/probe/`) shows the same checks as a full table,
+  for local testing.
+- Remove the dots once the results are known.

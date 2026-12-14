@@ -21,9 +21,33 @@
 <div id="digital"></div>
 <div id="date"></div>
 <div id="toast"></div>
+<div id="probe-dots"></div>
 
 <script>
 {% include "app.js" %}
+</script>
+<script>
+{% include "probe.js" %}
+
+/* Capability check results as tiny dots, bottom-left, in PROBE_CHECKS order. See CLAUDE.md. */
+(function () {
+    try {
+        var box = document.getElementById('probe-dots');
+        var dots = {};
+        for (var i = 0; i < PROBE_CHECKS.length; i++) {
+            var d = document.createElement('span');
+            d.className = 'wait';
+            box.appendChild(d);
+            dots[PROBE_CHECKS[i]] = d;
+        }
+        /* Start after the clock is up, so the checks never delay it. */
+        setTimeout(function () {
+            runProbe(function (key, label, state) {
+                if (dots[key]) dots[key].className = state;
+            });
+        }, 5000);
+    } catch (e) { /* never let the probe break the clock */ }
+})();
 </script>
 
 </body>

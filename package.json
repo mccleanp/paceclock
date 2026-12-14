@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "eleventy --input=src --output=public"
+    "build": "eleventy --input=src --output=public",
+    "serve": "eleventy-dev-server --dir=public"
   },
   "keywords": [],
   "author": "",

@@ -1,5 +1,16 @@
 # paceclock
 
+## About
+
+A swimming pace clock for the pool at Dungannon Leisure Centre (Mid Ulster
+District Council). Dungannon Swimming Club and Island Triathlon Club use it
+during training sessions. It is shown on a 500×500 pixel NovaStar LED screen
+(about 2m × 2m) and must be readable from across a 25m pool. The facility
+operator schedules the live URL on the screen for club sessions, so **every push
+to `main` goes straight onto the pool screen**: test locally at 500×500 first.
+
+See [CLAUDE.md](CLAUDE.md) for full context and constraints.
+
 ## Development
 
 The site is built with [Eleventy](https://www.11ty.dev/). Source files live in

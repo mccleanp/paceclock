@@ -148,7 +148,8 @@
         ctx.clearRect(0, 0, m.w, m.h);
 
         var seconds = (now.getTime() / 1000) % 60;
-        var base = (seconds / 60) * Math.PI * 2 - Math.PI / 2;
+        /* + PI rotates the hand set half a turn so the black hand is at 12 on :00 */
+        var base = (seconds / 60) * Math.PI * 2 - Math.PI / 2 + Math.PI;
 
         var handLen = m.r * 0.90;
 

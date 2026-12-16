@@ -32,6 +32,12 @@ This runs Eleventy with `--input=src --output=public`.
 
 ## Deployment
 
+**This is the old address.** The clock now lives in `timersion/paceclock` and runs at
+`paceclock.timersion.com/<clock-id>`. This page stays up because the pool screen still
+opens it. It sends the screen on once the new clock's relay has answered, and is a normal
+clock until then (`src/_includes/move.js`). The clock ID comes from the Actions secret
+`CLOCK_ID`. To turn the redirect off, delete the secret and run the workflow again.
+
 The site is deployed automatically to
 [paulmcclean.com/paceclock](https://paulmcclean.com/paceclock) via GitHub Pages.
 
